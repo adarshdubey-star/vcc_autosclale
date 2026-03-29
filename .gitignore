@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.backup
+*.tfstate.*.backup
+.terraform.lock.hcl
+
+# Vagrant
+.vagrant/
+
+# Logs & runtime state
+logs/
+
+# Secrets & credentials
+*.pem
+*.key
+*.json
+!cloud/terraform/*.tf
+
+# OS
+.DS_Store
+Thumbs.db

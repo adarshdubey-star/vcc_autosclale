@@ -1,0 +1,24 @@
+# -*- mode: ruby -*-
+# vi: set ft=ruby :
+#
+# Local VM for the auto-scale demo.
+# Creates an Ubuntu 22.04 VM with 2 CPUs and 2 GB RAM so the 75% threshold
+# is easy to trigger with the stress-test script.
+
+Vagrant.configure("2") do |config|
+  config.vm.box = "ubuntu/jammy64"
+  config.vm.hostname = "autoscale-local"
+
+  # Forward the Flask app port and Prometheus node-exporter port
+  config.vm.network "forwarded_port", guest: 5000, host: 5000
+  config.vm.network "forwarded_port", guest: 9100, host: 9100
+  config.vm.network "private_network", ip: "192.168.56.10"
+
+  config.vm.provider "virtualbox" do |vb|
+    vb.name   = "autoscale-local-vm"
+    vb.memory = 2048
+    vb.cpus   = 2
+  end
+
+  config.vm.provision "shell", path: "setup.sh"
+end

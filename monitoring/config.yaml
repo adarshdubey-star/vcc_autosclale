@@ -1,0 +1,20 @@
+# ── Resource Monitor Configuration ──
+
+thresholds:
+  cpu_percent: 75.0        # Trigger when CPU usage exceeds this %
+  memory_percent: 75.0     # Trigger when RAM usage exceeds this %
+  check_interval: 10       # Seconds between each check
+  sustained_checks: 3      # Must breach threshold N consecutive times before scaling
+
+local_vm:
+  name: "autoscale-local"  # Multipass VM name
+
+cloud:
+  provider: "gcp"
+  project_id: "valid-heuristic-488908-b5"
+  region: "us-central1"
+  zone: "us-central1-a"
+  machine_type: "e2-medium"
+  image_family: "ubuntu-2204-lts"
+  image_project: "ubuntu-os-cloud"
+  instance_name: "autoscale-cloud-vm"
